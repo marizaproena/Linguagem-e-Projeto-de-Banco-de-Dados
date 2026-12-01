@@ -1,1 +1,0 @@
-# Linguagem-e-Projeto-de-Banco-de-Dados
