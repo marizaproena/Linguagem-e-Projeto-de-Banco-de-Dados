@@ -411,16 +411,10 @@ FROM (
 GROUP BY fornecedor
 ORDER BY produtos_distintos DESC, fornecedor;
 
--- KPI 09 - Taxa de bloqueio comercial dos defensivos (%)
-SELECT 100.0 * (
-    SELECT COUNT(*)
-    FROM tb_vendas_agro
-    WHERE categoria = 'Defensivos'
-      AND valor_unitario > 800
-      AND estoque = FALSE
-) / COUNT(*) AS bloqueio_pct
+-- KPI 09 - Volume total indisponível
+SELECT SUM(quantidade) AS unidades_indisponiveis
 FROM tb_vendas_agro
-WHERE categoria = 'Defensivos';
+WHERE estoque = FALSE;
 
 -- KPI 10 - Volume total registrado (jan-mai de 2025)
 -- Soma as quantidades do período, incluindo os registros indisponíveis.
